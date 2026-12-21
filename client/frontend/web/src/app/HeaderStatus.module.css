@@ -1,0 +1,99 @@
+/* Global status pills on the right of the header. */
+
+.statuses {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  line-height: 18px;
+  background: var(--rp-warn-bg);
+  border: 1px solid var(--rp-warn-line);
+  color: var(--rp-warn);
+  white-space: nowrap;
+}
+
+/* Amber status dot: the colour is never the only signal (auth/design.md §6.1). */
+.pill::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rp-dot-warn);
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.16);
+}
+
+.pill:has(.claimBtn) {
+  padding-right: 3px;
+}
+
+.message {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Shared small primary button, compacted to fit inside the 30px pill. */
+.claimBtn {
+  flex: none;
+  height: 24px;
+  padding: 0 10px;
+}
+
+.claimBtn :global(.spin) {
+  width: 12px;
+  height: 12px;
+  border-width: 1.5px;
+}
+
+.mockBadge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--rp-selected-bg);
+  border: 1px solid var(--rp-brand-200);
+  color: var(--rp-primary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Narrow: the shell gives these statuses a row of their own (AppShell.module.css); they wrap there,
+   the read-only reason and its button first, and short texts keep the button visible. */
+@media (max-width: 760px) {
+  .statuses {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    box-sizing: border-box;
+    max-width: 100%;
+    gap: 6px;
+    padding-left: 8px;
+  }
+
+  .control {
+    order: -1;
+  }
+
+  .detail {
+    display: none;
+  }
+}

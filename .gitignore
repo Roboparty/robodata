@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Data platform client dependencies and local runtime state
+node_modules/
+/client/backend/data/
+/client/frontend/web/dist/
+
+# Frontend source library is tracked despite the generic Python lib ignore rule
+!/client/frontend/web/src/shared/lib/
+!/client/frontend/web/src/shared/lib/**
