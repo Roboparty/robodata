@@ -1,4 +1,4 @@
-"""OpenAPI and WebSocket schema export (06-engineering.md §6.2-6.3)."""
+"""OpenAPI and WebSocket schema export (engineering.md §6.2-6.3)."""
 
 from __future__ import annotations
 

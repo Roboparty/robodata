@@ -169,7 +169,7 @@ class CaptureController:
         prev_link_ok = act.prev_link_ok
         link_ok = fact.probe_available and fact.state != "unknown"
         if not prev_link_ok and link_ok and self._engine.readiness.is_checked("robotReady"):
-            # Invalidate robotReady across reconnects (5.7 / design.md 5.1).
+            # Invalidate robotReady across reconnects.
             self._engine.readiness.invalidate("robotReady")
             self._engine.append_log("系统", "机器人链路已重连, 请重新确认机器人已就绪", "warn")
         act.prev_link_ok = link_ok
@@ -309,7 +309,7 @@ class CaptureController:
         elif st.teleop.phase == "restoring":
             self._engine.append_log("系统", "本段已保存, 机器人正在复原中…")
 
-        # Post-save disk check (all batches including trial, design.md #磁盘空间告警).
+        # Post-save disk check (all batches including trial).
         asyncio.create_task(self._run_disk_check_async())
 
     def _handle_external_recording_finished(self, fact: RecordingStatusFact) -> None:

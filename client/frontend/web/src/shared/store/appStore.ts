@@ -152,7 +152,7 @@ export const useAppStore = create<AppStoreState>((set, get) => {
         return { ok: false };
       }
       if (res.kind === "error") {
-        // Route hard-limit rejections and errors into activity log (design.md §6.2 / §7.1).
+        // Route hard-limit rejections and errors into activity log.
         // A 401 means the session is gone: the page is leaving for the login page.
         if (cmd !== "note" && res.status !== 401 && !UNLOGGED_REJECTIONS.has(res.detail.code)) {
           void note(res.detail.problem, "warn", opts.who || PAGE_OPERATOR);

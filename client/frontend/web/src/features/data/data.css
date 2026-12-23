@@ -1,10 +1,10 @@
-/* Generated stylesheet. Source: client/frontend/docs/data/prototype/styles/ and generator: client/frontend/web/tools/scope-data-css.mjs in the private development repository. Regenerate there and copy the output here. */
+/* Data-page styles. */
 
 /* ---- base.css ---- */
 /* 数据页 prototype · 基础: 变量, 外壳, 通用控件与卡片外观.
    设计语言以采集页原型 (私有开发仓库中的采集页原型) 为准: 外壳, 变量取值, 按钮, 标签, 菜单, 分段控件, iOS 分组表单,
    分区标题, 资源图例与对话框与之逐项一致 (类名相同的规则取值相同); 只有数据页独有的组件以 dp- 前缀另行定义.
-   色值, 字号来自 私有开发仓库中的设计说明 (字号只用 24 / 20 / 18 / 16 / 14 / 12 px, 代码与路径用等宽字体 12 px);
+   字号只用 24 / 20 / 18 / 16 / 14 / 12 px, 代码与路径用等宽字体 12 px;
    变量 --rp-* 来自 side-nav.css 与 fonts.css, 采集页的 --cp-* 在这里对应 --dp-* (取值相同).
    样式按 index.html 中的引入顺序层叠: base → list → drawer → dialogs → qc → demo → responsive. */
 
